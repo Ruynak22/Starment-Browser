@@ -1,0 +1,12 @@
+# Build artifacts
+obj-*/
+dist/
+*.zip
+*.exe
+*.log
+# Python
+__pycache__/
+*.pyc
+# Editor
+.vscode/
+.idea/
