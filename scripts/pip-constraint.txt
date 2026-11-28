@@ -1,0 +1,3 @@
+# Giữ pyyaml đúng phiên bản mà source Firefox mong đợi.
+# Dùng khi chạy mach: set PIP_CONSTRAINT=<file này>
+pyyaml==6.0.3

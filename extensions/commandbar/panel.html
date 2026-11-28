@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Starment Command Bar</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px;
+    background: #0d0d17; color: #e8e8f2;
+    font: 14px/1.4 -apple-system, "Segoe UI", sans-serif;
+  }
+  #q {
+    width: 100%; padding: 12px 14px;
+    border-radius: 12px; border: 1px solid rgba(124,92,255,.5);
+    background: #171727; color: #fff; font-size: 15px; outline: none;
+  }
+  #q:focus { box-shadow: 0 0 0 3px rgba(124,92,255,.25); }
+  #hint { color: #8a8aa8; font-size: 12px; margin: 8px 2px 12px; }
+  .item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px; margin-bottom: 5px; border-radius: 10px;
+    background: rgba(255,255,255,.04); cursor: pointer;
+  }
+  .item:hover, .item.active { background: rgba(124,92,255,.28); }
+  .item .title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .url { color: #8a8aa8; font-size: 11px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .empty { color: #8a8aa8; padding: 12px; }
+</style>
+</head>
+<body>
+  <input id="q" autocomplete="off" placeholder="Search tabs or type a query…" autofocus>
+  <div id="hint">↑↓ select · Enter switch / web search · Esc close</div>
+  <div id="results"></div>
+  <script src="panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Starment Command Bar & Little Arc",
+  "version": "1.0.0",
+  "description": "Floating command bar, Little Arc quick view and Today Tabs cleanup.",
+  "browser_specific_settings": {
+    "gecko": { "id": "commandbar@starment.local" }
+  },
+  "permissions": ["tabs", "commands", "menus", "storage"],
+  "background": { "scripts": ["background.js"] },
+  "action": { "default_title": "Starment Command Bar" },
+  "commands": {
+    "open-bar": {
+      "suggested_key": { "default": "Ctrl+K" },
+      "description": "Open Starment Command Bar"
+    },
+    "little-arc": {
+      "suggested_key": { "default": "Ctrl+Shift+L" },
+      "description": "Little Arc: quick view current page"
+    }
+  }
+}

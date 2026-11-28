@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Starment Boosts</title>
+<style>
+  body { margin:0; padding:14px; width:320px; background:#0d0d17; color:#eeeef7; font:13px "Segoe UI",sans-serif; }
+  h3 { margin:0 0 4px; font-size:15px; color:#b9a7ff; }
+  #host { color:#8a8aa8; font-size:11px; margin-bottom:12px; }
+  label { display:block; margin-top:10px; color:#b9b9d0; font-size:12px; }
+  input { width:100%; margin-top:4px; padding:8px 10px; border-radius:8px; border:1px solid #33334d; background:#171727; color:#fff; }
+  button { width:100%; margin-top:14px; padding:9px; border:0; border-radius:9px; background:#7c5cff; color:#fff; font-weight:600; cursor:pointer; }
+  button.secondary { background:#25253a; margin-top:6px; }
+</style>
+</head>
+<body>
+  <h3>Starment Boosts</h3>
+  <div id="host">—</div>
+  <label>Background color<input id="bg" placeholder="#101018"></label>
+  <label>Text color<input id="fg" placeholder="#e8e8f2"></label>
+  <label>Font family<input id="font" placeholder="Georgia, serif"></label>
+  <label>Hide elements (CSS selector)<input id="hide" placeholder=".ads, #sidebar"></label>
+  <button id="apply">Apply boost</button>
+  <button id="reset" class="secondary">Reset this site</button>
+  <script src="popup.js"></script>
+</body>
+</html>

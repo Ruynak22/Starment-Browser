@@ -1,0 +1,194 @@
+/* Starment Browser - Zen-inspired interface (final)
+   Compact sidebar, pill toolbar, rounded corners, smooth animations. */
+
+@namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
+
+:root {
+  --zen-accent: #7c5cff;
+  --zen-accent-2: #56e0e8;
+  --zen-bg: #0b0b13;
+  --zen-panel: #141420;
+  --zen-radius: 12px;
+  --zen-speed: 180ms;
+}
+
+#main-window {
+  background: var(--zen-bg) !important;
+  border-radius: 14px !important;
+  overflow: clip !important;
+}
+
+/* --- Sidebar tab doc kieu Zen (compact, tu mo khi hover) --- */
+#sidebar-container {
+  width: 52px !important;
+  min-width: 52px !important;
+  max-width: 52px !important;
+  background: linear-gradient(180deg, #171726 0%, #0d0d17 100%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.05) !important;
+  transition: width var(--zen-speed) cubic-bezier(.2,.8,.2,1),
+              min-width var(--zen-speed) cubic-bezier(.2,.8,.2,1),
+              max-width var(--zen-speed) cubic-bezier(.2,.8,.2,1) !important;
+}
+
+#sidebar-container:hover {
+  width: 250px !important;
+  min-width: 250px !important;
+  max-width: 250px !important;
+  box-shadow: 8px 0 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+#drag-to-pin-promo-card,
+#pinned-drop-indicator {
+  display: none !important;
+}
+
+#vertical-tabs {
+  padding: 6px 5px !important;
+}
+
+/* Nut "Z" o dau sidebar */
+#vertical-tabs::before {
+  content: "Z";
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 34px !important;
+  height: 34px !important;
+  margin: 2px auto 10px !important;
+  border-radius: 11px !important;
+  background: linear-gradient(135deg, var(--zen-accent), #4b2fd6) !important;
+  color: #fff !important;
+  font: 700 17px/1 sans-serif !important;
+  box-shadow: 0 3px 12px rgba(124, 92, 255, 0.4) !important;
+  transition: transform var(--zen-speed) ease !important;
+}
+#sidebar-container:hover #vertical-tabs::before {
+  transform: scale(1.08) rotate(-6deg) !important;
+}
+
+#vertical-tabs .tabbrowser-tab {
+  min-height: 40px !important;
+  max-height: 40px !important;
+  margin: 3px 0 !important;
+  border-radius: var(--zen-radius) !important;
+  font-size: 12px !important;
+  transition: transform var(--zen-speed) ease, opacity var(--zen-speed) ease !important;
+}
+
+#vertical-tabs .tab-background {
+  border-radius: var(--zen-radius) !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  transition: background var(--zen-speed) ease,
+              border-color var(--zen-speed) ease,
+              box-shadow var(--zen-speed) ease !important;
+}
+
+#vertical-tabs .tabbrowser-tab:not([selected]):hover .tab-background {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+#vertical-tabs .tabbrowser-tab:not([selected]):hover {
+  transform: translateX(2px) !important;
+}
+
+/* Active tab: thanh accent + glow */
+#vertical-tabs .tabbrowser-tab[selected] .tab-background {
+  background: linear-gradient(90deg,
+      rgba(124, 92, 255, 0.42),
+      rgba(124, 92, 255, 0.06)) !important;
+  border-color: rgba(124, 92, 255, 0.55) !important;
+  box-shadow: 0 0 16px rgba(124, 92, 255, 0.28) !important;
+}
+#vertical-tabs .tabbrowser-tab[selected] .tab-background::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--zen-accent-2) !important;
+}
+
+/* Chi hien ten tab khi sidebar mo */
+#vertical-tabs .tab-label-container {
+  display: none !important;
+  opacity: 0 !important;
+  transition: opacity var(--zen-speed) ease !important;
+}
+#sidebar-container:hover .tab-label-container {
+  display: flex !important;
+  opacity: 1 !important;
+}
+
+#vertical-tabs .tab-icon-image {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+#vertical-tabs-newtab-button {
+  border-radius: var(--zen-radius) !important;
+  opacity: 0.75 !important;
+  min-height: 34px !important;
+  transition: opacity var(--zen-speed) ease, background var(--zen-speed) ease !important;
+}
+#vertical-tabs-newtab-button:hover {
+  opacity: 1 !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+/* --- Toolbar dang pill, noi, bo tron --- */
+#nav-bar {
+  margin: 6px 12px 0 12px !important;
+  padding: 0 10px !important;
+  min-height: 42px !important;
+  border-radius: 14px !important;
+  background: rgba(20, 20, 32, 0.86) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.32) !important;
+  transition: background var(--zen-speed) ease, box-shadow var(--zen-speed) ease !important;
+}
+
+#toolbar-menubar { display: none !important; }
+
+#urlbar-container {
+  max-width: 680px !important;
+  margin-inline: auto !important;
+}
+
+#urlbar {
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  transition: background var(--zen-speed) ease, box-shadow var(--zen-speed) ease !important;
+}
+#urlbar:not(:focus-within) { background: rgba(255, 255, 255, 0.035) !important; }
+#urlbar:focus-within {
+  box-shadow: 0 0 0 2px rgba(124, 92, 255, 0.35) !important;
+}
+#urlbar-input-container { min-height: 30px !important; }
+
+toolbarbutton { border-radius: 9px !important; }
+
+#appcontent {
+  border-radius: var(--zen-radius) 0 0 var(--zen-radius) !important;
+  overflow: clip !important;
+}
+
+/* --- Animation --- */
+@media (prefers-reduced-motion: no-preference) {
+  #vertical-tabs .tabbrowser-tab[fadein] {
+    animation: zenTabIn var(--zen-speed) cubic-bezier(.2,.8,.2,1) both !important;
+  }
+  #vertical-tabs .tabbrowser-tab[selected] .tab-background {
+    animation: zenPulse 3s ease-in-out infinite alternate !important;
+  }
+  @keyframes zenTabIn {
+    from { opacity: 0; transform: translateX(-8px) scale(0.95); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes zenPulse {
+    from { box-shadow: 0 0 8px rgba(124, 92, 255, 0.18) !important; }
+    to   { box-shadow: 0 0 20px rgba(124, 92, 255, 0.42) !important; }
+  }
+}

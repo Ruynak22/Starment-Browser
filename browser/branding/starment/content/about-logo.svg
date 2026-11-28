@@ -1,0 +1,15 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Starment">
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1a38"/>
+      <stop offset="0.55" stop-color="#24218a"/>
+      <stop offset="1" stop-color="#722ed6"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="96" height="96" rx="22" fill="url(#s)"/>
+  <path fill="#fff" d="M50 15 60.6 40.6 88 42.3 67 59.4 74.2 85.8 50 70.6 25.8 85.8 33 59.4 12 42.3 39.4 40.6Z"/>
+  <circle cx="78" cy="23" r="5" fill="#56e0e8"/>
+</svg>

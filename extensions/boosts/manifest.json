@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Starment Boosts",
+  "version": "1.0.0",
+  "description": "Per-site colors, fonts and element hiding for Starment Browser.",
+  "browser_specific_settings": {
+    "gecko": { "id": "boosts@starment.local" }
+  },
+  "permissions": ["storage", "scripting", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "action": { "default_popup": "popup.html", "default_title": "Starment Boosts" },
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle" }
+  ]
+}
