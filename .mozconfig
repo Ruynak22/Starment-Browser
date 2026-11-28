@@ -10,7 +10,8 @@ ac_add_options --disable-tests
 ac_add_options --disable-crashreporter
 ac_add_options --disable-updater
 ac_add_options --disable-maintenance-service
-ac_add_options --disable-telemetry
+ac_add_options --enable-strip
+ac_add_options --enable-install-strip
 
 # Naming
 mk_add_options MOZ_APP_NAME=starment
