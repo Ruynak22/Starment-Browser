@@ -19,8 +19,8 @@ mk_add_options MOZ_APP_REMOTINGNAME=Starment
 mk_add_options MOZ_APP_DISPLAYNAME="Starment Browser"
 
 # Parallelism
-mk_add_options MOZ_PARALLEL_COMPILE=4
-mk_add_options MOZ_PARALLEL_LINK=2
+mk_add_options MOZ_PARALLEL_COMPILE=2
+mk_add_options MOZ_PARALLEL_LINK=1
 
 # Output
 mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-x86_64-pc-windows-msvc
