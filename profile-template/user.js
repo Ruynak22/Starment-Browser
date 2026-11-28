@@ -18,6 +18,13 @@ user_pref("extensions.autoDisableScopes", 0);
 user_pref("extensions.enabledScopes", 15);
 user_pref("extensions.pocket.enabled", false);
 
-// Giao dien toi theo phong cach Zen.
-user_pref("layout.css.prefers-color-scheme.content-override", 2);
-user_pref("browser.theme.dark", true);
+// Theme theo Windows (tu dong dark/light).
+user_pref("layout.css.prefers-color-scheme.content-override", 0);
+user_pref("browser.theme.dark", false);
+user_pref("ui.systemUsesDarkTheme", -1);
+
+// Loai bo trai nghiem dang nhap Mozilla khong can thiet.
+user_pref("identity.fxaccounts.enabled", false);
+user_pref("services.sync.enabled", false);
+user_pref("browser.firefox-view.feature-tour", "");
+user_pref("browser.pocket.enabled", false);
