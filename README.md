@@ -17,7 +17,7 @@ launchers/                     3 launcher: Zen / Work / Personal (Spaces)
 LICENSE                        MPL 2.0 (theo mã nguồn Firefox)
 ```
 
-## Hai cách dùng
+- GitHub Actions: https://github.com/Ruynak22/Starment-Browser/actions
 
 ### A. Build thật từ source Firefox (cần toolchain Windows)
 
