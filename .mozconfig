@@ -1,0 +1,25 @@
+# Starment Browser build configuration
+# Branding
+ac_add_options --with-branding=browser/branding/starment
+ac_add_options --enable-application=browser
+
+# Toolchain
+ac_add_options --enable-optimize
+ac_add_options --disable-debug
+ac_add_options --disable-tests
+ac_add_options --disable-crashreporter
+ac_add_options --disable-updater
+ac_add_options --disable-maintenance-service
+ac_add_options --disable-telemetry
+
+# Naming
+mk_add_options MOZ_APP_NAME=starment
+mk_add_options MOZ_APP_REMOTINGNAME=Starment
+mk_add_options MOZ_APP_DISPLAYNAME="Starment Browser"
+
+# Parallelism
+mk_add_options MOZ_PARALLEL_COMPILE=4
+mk_add_options MOZ_PARALLEL_LINK=2
+
+# Output
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-x86_64-pc-windows-msvc

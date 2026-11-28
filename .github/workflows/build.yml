@@ -1,0 +1,105 @@
+name: Build Starment Browser (Windows x64)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev, main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  release:
+    types: [created]
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 360
+    env:
+      MOZCONFIG: ${{ github.workspace }}/source/.mozconfig
+      PIP_CONSTRAINT: ${{ github.workspace }}/source/scripts/pip-constraint.txt
+    steps:
+      - name: Checkout Starment customization repo
+        uses: actions/checkout@v4
+        with:
+          path: starment
+
+      - name: Install MozillaBuild
+        shell: pwsh
+        run: |
+          choco install mozillabuild --yes --no-progress
+          echo "C:\mozilla-build" | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      - name: Install LLVM (clang-cl) and NASM
+        shell: pwsh
+        run: |
+          choco install llvm nasm --yes --no-progress
+          echo "C:\Program Files\LLVM\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+          echo "C:\Program Files\NASM" | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      - name: Fetch Firefox source (163.0a1)
+        shell: pwsh
+        run: |
+          git clone --depth 1 https://github.com/mozilla/gecko-dev.git source
+          Push-Location source
+          git checkout $(git rev-parse HEAD)
+          Pop-Location
+
+      - name: Apply Starment customization
+        shell: pwsh
+        run: |
+          Copy-Item -Recurse -Force starment\* source\
+          # remove starment-only docs not needed in source tree
+          Remove-Item -Recurse -Force source\.github -ErrorAction SilentlyContinue
+
+      - name: Configure build environment
+        shell: cmd
+        run: |
+          call "C:\Program Files (x86)\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          set MOZILLABUILD=C:\mozilla-build
+          set PIP_CONSTRAINT=%GITHUB_WORKSPACE%\source\scripts\pip-constraint.txt
+          set MOZCONFIG=%GITHUB_WORKSPACE%\source\.mozconfig
+          cd /d %GITHUB_WORKSPACE%\source
+          C:\mozilla-build\msys2\msys2_shell.cmd -defterm -here -no-start -mingw64 -c "cd \"$(cygpath -u '%GITHUB_WORKSPACE%/source')\" && ./mach configure"
+
+      - name: Build
+        shell: cmd
+        run: |
+          set PIP_CONSTRAINT=%GITHUB_WORKSPACE%\source\scripts\pip-constraint.txt
+          set MOZCONFIG=%GITHUB_WORKSPACE%\source\.mozconfig
+          cd /d %GITHUB_WORKSPACE%\source
+          C:\mozilla-build\msys2\msys2_shell.cmd -defterm -here -no-start -mingw64 -c "cd \"$(cygpath -u '%GITHUB_WORKSPACE%/source')\" && ./mach build -j4"
+
+      - name: Package installer
+        shell: cmd
+        run: |
+          set MOZCONFIG=%GITHUB_WORKSPACE%\source\.mozconfig
+          cd /d %GITHUB_WORKSPACE%\source
+          C:\mozilla-build\msys2\msys2_shell.cmd -defterm -here -no-start -mingw64 -c "cd \"$(cygpath -u '%GITHUB_WORKSPACE%/source')\" && ./mach package"
+
+      - name: Compute checksums
+        shell: pwsh
+        run: |
+          $out = "source/obj-x86_64-pc-windows-msvc/dist"
+          Get-ChildItem -Path $out -Filter *.exe | ForEach-Object {
+            $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash
+            "$h  $($_.Name)" | Out-File -Append checksums.txt
+          }
+          Get-ChildItem -Path $out -Filter *.zip | ForEach-Object {
+            $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash
+            "$h  $($_.Name)" | Out-File -Append checksums.txt
+          }
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: starment-browser-windows-x64
+          path: |
+            source/obj-x86_64-pc-windows-msvc/dist/*.exe
+            source/obj-x86_64-pc-windows-msvc/dist/*.zip
+            checksums.txt
+          if-no-files-found: error
+          retention-days: 14
