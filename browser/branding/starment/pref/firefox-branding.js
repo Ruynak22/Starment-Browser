@@ -19,5 +19,9 @@ pref("app.update.promptWaitTime", 86400);
 pref("app.update.checkInstallTime.days", 2);
 pref("app.update.badgeWaitTime", 0);
 
-// DevTools: cho phép dán lệnh vào console sau khi xác nhận.
-pref("devtools.selfxss.count", 5);
+// Vô hiệu hoá Mozilla Account / Sync UI không cần thiết.
+pref("identity.fxaccounts.enabled", false);
+pref("services.sync.enabled", false);
+pref("services.sync.engine.bookmarks", false);
+pref("services.sync.engine.history", false);
+pref("services.sync.engine.passwords", false);
